@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "license",
+  "device_id",
+  "blocked",
+  "column_break_1",
+  "user",
+  "site",
+  "app_version",
+  "first_seen",
+  "last_seen"
+ ],
+ "fields": [
+  {
+   "fieldname": "license",
+   "label": "Licence",
+   "fieldtype": "Link",
+   "options": "Van License",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "device_id",
+   "label": "Phone ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "blocked",
+   "label": "Blocked",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "description": "Tick to stop this phone. Delete the record instead to free its slot."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "user",
+   "label": "Last user",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "site",
+   "label": "Site",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "app_version",
+   "label": "App version",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_seen",
+   "label": "First seen",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_seen",
+   "label": "Last seen",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Van License",
+ "name": "Van Device",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "autoname": "hash"
+}

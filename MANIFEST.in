@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include van_license *.css
+recursive-include van_license *.csv
+recursive-include van_license *.html
+recursive-include van_license *.ico
+recursive-include van_license *.js
+recursive-include van_license *.json
+recursive-include van_license *.md
+recursive-include van_license *.png
+recursive-include van_license *.py
+recursive-include van_license *.svg
+recursive-include van_license *.txt
+recursive-exclude van_license *.pyc

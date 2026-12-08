@@ -1,0 +1,21 @@
+[project]
+name = "van_license"
+authors = [{ name = "VKR", email = "admin@example.com" }]
+description = "Licence server for the Van Sales app (Frappe v14 / v15 / v16)"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+version = { attr = "van_license.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["van_license*"]
+
+[tool.bench.frappe-dependencies]
+frappe = ">=14.0.0,<17.0.0"

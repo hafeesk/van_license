@@ -1,0 +1,173 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer_name",
+  "site_url",
+  "license_key",
+  "column_break_1",
+  "active",
+  "plan",
+  "expiry_date",
+  "max_devices",
+  "section_features",
+  "features",
+  "notes",
+  "section_usage",
+  "devices_used",
+  "last_check",
+  "column_break_2",
+  "last_site",
+  "last_app_version"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer_name",
+   "label": "Customer",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "site_url",
+   "label": "ERPNext site",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "description": "The customer's ERPNext address, e.g. erp.customer.com. Leave empty to allow any site."
+  },
+  {
+   "fieldname": "license_key",
+   "label": "Licence key",
+   "fieldtype": "Data",
+   "unique": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "bold": 1,
+   "description": "Created automatically. Give this to the customer (Van Sales Settings \u203a Licence key)."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Untick to switch the customer off at once."
+  },
+  {
+   "fieldname": "plan",
+   "label": "Plan",
+   "fieldtype": "Data",
+   "default": "Standard",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "label": "Valid until",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "max_devices",
+   "label": "Phones allowed",
+   "fieldtype": "Int",
+   "default": "5",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_features",
+   "label": "Features",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "features",
+   "label": "Features",
+   "fieldtype": "Small Text",
+   "description": "Comma separated, e.g. gps, credit_sales, reports. Sent to the app as-is."
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "section_usage",
+   "label": "Usage",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "devices_used",
+   "label": "Phones in use",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_check",
+   "label": "Last check from the customer",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_site",
+   "label": "Last site seen",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_app_version",
+   "label": "Last app version seen",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "Van Device",
+   "link_fieldname": "license"
+  }
+ ],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Van License",
+ "name": "Van License",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "LIC-.#####",
+ "title_field": "customer_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "customer_name,license_key"
+}
