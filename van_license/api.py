@@ -26,18 +26,26 @@ def host(url):
     return (urlparse(url).hostname or "").lower()
 
 
+def same_site(a, b):
+    """erp.x.com == www.erp.x.com == ERP.X.COM:443; empty matches nothing."""
+    a, b = host(a).removeprefix("www."), host(b).removeprefix("www.")
+    return bool(a) and a == b
+
+
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=120, seconds=60)
-def check(license_key, site=None, device_id=None, user=None, app_version=None):
+def check(license_key, site=None, device_id=None, user=None, app_version=None, site_name=None):
     name = frappe.db.get_value("Van License", {"license_key": cstr(license_key).strip()}, "name")
     if not name:
-        return _reply({"status": "invalid", "message": "Unknown licence key"})
+        return _reply({"status": "invalid", "message": f"Unknown licence key {cstr(license_key).strip()!r}"})
     lic = frappe.get_doc("Van License", name)
-    site = host(site)
+    # the customer sends its public address and its bench site name; either may match
+    names = [n for n in (host(site), host(site_name)) if n]
+    site = names[0] if names else ""
     now = now_datetime()
 
-    if lic.site_url and site and lic.site_url != site:
-        return _reply({"status": "invalid", "message": f"This licence is for {lic.site_url}"})
+    if lic.site_url and names and not any(same_site(lic.site_url, n) for n in names):
+        return _reply({"status": "invalid", "message": f"This licence is for {lic.site_url}, not {' / '.join(names)}"})
 
     if not lic.active:
         status, message = "inactive", "Licence switched off. Contact your app provider."
